@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
-import { Droplets, Heart, Activity, AlertTriangle, RefreshCw } from "lucide-react";
+import { Droplets, Heart, Activity, AlertTriangle, RefreshCw, Volume2, Download } from "lucide-react";
 import { DiseaseCard } from "./DiseaseCard";
 import { Button } from "@/components/ui/button";
 import { HealthData } from "./HealthForm";
+import { useVoiceAssistant } from "@/hooks/useVoiceAssistant";
+import peopleImage from "@/assets/people-all-ages.jpg";
 
 interface ResultsSectionProps {
   data: HealthData;
@@ -47,22 +49,32 @@ const calculateRisks = (data: HealthData) => {
 
 const getRecommendation = (risk: number, disease: string) => {
   if (risk < 35) {
-    return `Your ${disease} risk is low. Maintain your healthy lifestyle and regular check-ups.`;
+    return `Great news! Your ${disease} risk is low. Keep up your healthy habits and maintain regular check-ups.`;
   }
   if (risk < 65) {
-    return `Moderate ${disease} risk detected. Consider lifestyle improvements and consult a healthcare provider.`;
+    return `Your ${disease} risk is moderate. Consider improving your lifestyle and consult a healthcare provider for advice.`;
   }
-  return `Higher ${disease} risk detected. Please consult a doctor for a proper medical evaluation soon.`;
+  return `Your ${disease} risk is higher than average. Please consult a doctor for a proper medical evaluation soon.`;
 };
 
 export const ResultsSection = ({ data, onReset }: ResultsSectionProps) => {
   const risks = calculateRisks(data);
+  const { speak, isSpeaking, isSupported } = useVoiceAssistant();
+
+  const handleSpeakAll = () => {
+    const summary = `Here are your health risk assessment results. 
+      Your diabetes risk is ${risks.diabetes} percent, which is ${risks.diabetes < 35 ? 'low' : risks.diabetes < 65 ? 'moderate' : 'high'}. 
+      Your heart disease risk is ${risks.heart} percent, which is ${risks.heart < 35 ? 'low' : risks.heart < 65 ? 'moderate' : 'high'}. 
+      Your kidney disease risk is ${risks.kidney} percent, which is ${risks.kidney < 35 ? 'low' : risks.kidney < 65 ? 'moderate' : 'high'}. 
+      Remember, this is a risk assessment only, not a medical diagnosis. Please consult a healthcare provider for professional advice.`;
+    speak(summary);
+  };
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="w-full max-w-5xl mx-auto"
+      className="w-full max-w-6xl mx-auto"
     >
       {/* Header */}
       <motion.div
@@ -70,12 +82,38 @@ export const ResultsSection = ({ data, onReset }: ResultsSectionProps) => {
         animate={{ opacity: 1, y: 0 }}
         className="text-center mb-10"
       >
+        <div className="flex justify-center mb-4">
+          <img 
+            src={peopleImage} 
+            alt="People of all ages" 
+            className="w-20 h-20 rounded-full object-cover border-4 border-card shadow-lg"
+          />
+        </div>
         <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
           Your Health Risk Assessment
         </h2>
-        <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+        <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-6">
           Based on the information you provided, here's your personalized risk analysis
         </p>
+        
+        {/* Action Buttons */}
+        <div className="flex flex-wrap justify-center gap-3">
+          {isSupported && (
+            <Button 
+              onClick={handleSpeakAll} 
+              variant="outline" 
+              className="gap-2"
+              disabled={isSpeaking}
+            >
+              <Volume2 className="w-4 h-4" />
+              {isSpeaking ? "Speaking..." : "Read Results Aloud"}
+            </Button>
+          )}
+          <Button variant="secondary" className="gap-2">
+            <Download className="w-4 h-4" />
+            Save Report
+          </Button>
+        </div>
       </motion.div>
 
       {/* Disease Cards */}
@@ -111,15 +149,15 @@ export const ResultsSection = ({ data, onReset }: ResultsSectionProps) => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5 }}
-        className="glass-card rounded-2xl p-6 mb-8 border border-risk-medium/30"
+        className="glass-card rounded-3xl p-6 mb-8 border-2 border-risk-medium/30"
       >
         <div className="flex items-start gap-4">
-          <div className="p-2 rounded-xl bg-risk-medium-bg">
+          <div className="p-3 rounded-2xl bg-risk-medium-bg shrink-0">
             <AlertTriangle className="w-6 h-6 text-risk-medium" />
           </div>
           <div>
-            <h4 className="font-bold text-foreground mb-2">Important Disclaimer</h4>
-            <p className="text-muted-foreground text-sm leading-relaxed">
+            <h4 className="font-bold text-foreground text-lg mb-2">⚠️ Important Disclaimer</h4>
+            <p className="text-muted-foreground leading-relaxed">
               This system predicts risk levels only and is <strong>not a medical diagnosis</strong>. 
               The results are based on general health indicators and should not replace professional 
               medical advice. Please consult a certified healthcare provider for proper diagnosis and treatment.
@@ -135,7 +173,7 @@ export const ResultsSection = ({ data, onReset }: ResultsSectionProps) => {
         transition={{ delay: 0.6 }}
         className="flex justify-center"
       >
-        <Button onClick={onReset} variant="outline" size="lg" className="gap-2">
+        <Button onClick={onReset} variant="hero" size="lg" className="gap-2">
           <RefreshCw className="w-5 h-5" />
           Start New Assessment
         </Button>

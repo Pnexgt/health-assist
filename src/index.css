@@ -8,154 +8,168 @@
 @import "@fontsource/plus-jakarta-sans/700.css";
 @import "@fontsource/plus-jakarta-sans/800.css";
 
-/* Health Risk Predictor Design System */
+/* Health Risk Predictor - Universal Design System */
 
 @layer base {
   :root {
-    /* Core palette - Calming Healthcare Theme */
-    --background: 195 30% 98%;
-    --foreground: 210 40% 15%;
+    /* Warm, friendly light theme for all ages */
+    --background: 45 30% 98%;
+    --foreground: 220 25% 18%;
 
     --card: 0 0% 100%;
-    --card-foreground: 210 40% 15%;
+    --card-foreground: 220 25% 18%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 210 40% 15%;
+    --popover-foreground: 220 25% 18%;
 
-    /* Primary - Calming Teal */
-    --primary: 174 62% 47%;
+    /* Primary - Friendly Ocean Blue */
+    --primary: 195 85% 45%;
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 174 72% 55%;
-    --primary-muted: 174 45% 90%;
+    --primary-glow: 185 80% 52%;
+    --primary-muted: 195 60% 94%;
 
-    /* Secondary - Soft Slate */
-    --secondary: 210 20% 96%;
-    --secondary-foreground: 210 40% 20%;
+    /* Secondary - Warm Sand */
+    --secondary: 35 30% 95%;
+    --secondary-foreground: 220 25% 20%;
 
-    /* Accent - Warm Coral */
-    --accent: 12 76% 61%;
+    /* Accent - Sunset Orange */
+    --accent: 25 95% 55%;
     --accent-foreground: 0 0% 100%;
-    --accent-muted: 12 60% 95%;
+    --accent-muted: 25 70% 95%;
 
     /* Muted */
-    --muted: 210 20% 96%;
-    --muted-foreground: 210 15% 50%;
+    --muted: 220 15% 95%;
+    --muted-foreground: 220 12% 45%;
 
-    /* Risk Level Colors */
-    --risk-low: 152 69% 45%;
-    --risk-low-bg: 152 60% 95%;
-    --risk-medium: 38 92% 50%;
-    --risk-medium-bg: 38 80% 95%;
-    --risk-high: 0 72% 51%;
-    --risk-high-bg: 0 60% 96%;
+    /* Risk Level Colors - High contrast for accessibility */
+    --risk-low: 145 65% 42%;
+    --risk-low-bg: 145 55% 94%;
+    --risk-medium: 40 95% 48%;
+    --risk-medium-bg: 40 80% 94%;
+    --risk-high: 0 75% 52%;
+    --risk-high-bg: 0 65% 95%;
 
     /* Health Category Colors */
-    --diabetes: 280 60% 55%;
-    --diabetes-bg: 280 50% 96%;
-    --heart: 350 70% 55%;
-    --heart-bg: 350 60% 96%;
-    --kidney: 200 70% 50%;
-    --kidney-bg: 200 60% 96%;
+    --diabetes: 270 55% 55%;
+    --diabetes-bg: 270 45% 95%;
+    --heart: 345 70% 55%;
+    --heart-bg: 345 60% 95%;
+    --kidney: 200 70% 48%;
+    --kidney-bg: 200 60% 94%;
+
+    /* Voice Assistant */
+    --voice: 160 70% 45%;
+    --voice-bg: 160 60% 94%;
+    --voice-active: 160 80% 50%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 210 25% 90%;
-    --input: 210 25% 92%;
-    --ring: 174 62% 47%;
+    --border: 220 20% 90%;
+    --input: 220 20% 92%;
+    --ring: 195 85% 45%;
 
-    --radius: 1rem;
+    --radius: 1.25rem;
 
     /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(174 62% 47%), hsl(180 55% 40%));
-    --gradient-hero: linear-gradient(135deg, hsl(195 40% 97%), hsl(180 30% 95%), hsl(174 25% 93%));
-    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(195 20% 98%));
-    --gradient-accent: linear-gradient(135deg, hsl(12 76% 61%), hsl(20 80% 55%));
-    --gradient-glass: linear-gradient(135deg, hsla(0, 0%, 100%, 0.9), hsla(0, 0%, 100%, 0.7));
+    --gradient-primary: linear-gradient(135deg, hsl(195 85% 45%), hsl(185 80% 52%));
+    --gradient-hero: linear-gradient(160deg, hsl(45 35% 97%), hsl(195 30% 95%), hsl(25 30% 96%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(45 20% 98%));
+    --gradient-accent: linear-gradient(135deg, hsl(25 95% 55%), hsl(35 90% 50%));
+    --gradient-warm: linear-gradient(135deg, hsl(25 70% 95%), hsl(195 40% 95%));
+    --gradient-glass: linear-gradient(135deg, hsla(0, 0%, 100%, 0.95), hsla(0, 0%, 100%, 0.85));
 
-    /* Shadows */
-    --shadow-sm: 0 2px 8px -2px hsla(210, 40%, 15%, 0.08);
-    --shadow-md: 0 8px 24px -8px hsla(210, 40%, 15%, 0.12);
-    --shadow-lg: 0 16px 48px -12px hsla(210, 40%, 15%, 0.15);
-    --shadow-glow: 0 8px 32px -8px hsla(174, 62%, 47%, 0.25);
-    --shadow-card: 0 4px 20px -4px hsla(210, 40%, 15%, 0.1);
+    /* Shadows - Softer for friendly feel */
+    --shadow-sm: 0 2px 10px -3px hsla(220, 30%, 20%, 0.08);
+    --shadow-md: 0 8px 30px -10px hsla(220, 30%, 20%, 0.12);
+    --shadow-lg: 0 20px 50px -15px hsla(220, 30%, 20%, 0.15);
+    --shadow-glow: 0 10px 40px -10px hsla(195, 85%, 45%, 0.3);
+    --shadow-card: 0 4px 25px -6px hsla(220, 30%, 20%, 0.1);
+    --shadow-voice: 0 0 30px -5px hsla(160, 70%, 45%, 0.4);
 
     /* Sidebar */
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 174 62% 47%;
+    --sidebar-background: 45 25% 98%;
+    --sidebar-foreground: 220 25% 30%;
+    --sidebar-primary: 195 85% 45%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 174 30% 95%;
-    --sidebar-accent-foreground: 174 50% 25%;
-    --sidebar-border: 210 20% 90%;
-    --sidebar-ring: 174 62% 47%;
+    --sidebar-accent: 195 40% 94%;
+    --sidebar-accent-foreground: 195 60% 30%;
+    --sidebar-border: 220 15% 90%;
+    --sidebar-ring: 195 85% 45%;
   }
 
   .dark {
-    --background: 210 35% 8%;
-    --foreground: 195 20% 95%;
+    --background: 220 25% 8%;
+    --foreground: 45 20% 95%;
 
-    --card: 210 30% 12%;
-    --card-foreground: 195 20% 95%;
+    --card: 220 22% 12%;
+    --card-foreground: 45 20% 95%;
 
-    --popover: 210 30% 12%;
-    --popover-foreground: 195 20% 95%;
+    --popover: 220 22% 12%;
+    --popover-foreground: 45 20% 95%;
 
-    --primary: 174 62% 50%;
-    --primary-foreground: 210 40% 8%;
-    --primary-glow: 174 70% 60%;
-    --primary-muted: 174 30% 20%;
+    --primary: 195 80% 55%;
+    --primary-foreground: 220 30% 8%;
+    --primary-glow: 185 75% 60%;
+    --primary-muted: 195 35% 18%;
 
-    --secondary: 210 25% 18%;
-    --secondary-foreground: 195 20% 90%;
+    --secondary: 220 18% 16%;
+    --secondary-foreground: 45 15% 90%;
 
-    --accent: 12 70% 58%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 25 90% 58%;
+    --accent-foreground: 220 30% 8%;
+    --accent-muted: 25 40% 18%;
 
-    --muted: 210 25% 18%;
-    --muted-foreground: 210 15% 60%;
+    --muted: 220 18% 16%;
+    --muted-foreground: 220 12% 60%;
 
-    --risk-low: 152 65% 50%;
-    --risk-low-bg: 152 40% 15%;
-    --risk-medium: 38 85% 55%;
-    --risk-medium-bg: 38 50% 15%;
+    --risk-low: 145 60% 48%;
+    --risk-low-bg: 145 35% 15%;
+    --risk-medium: 40 90% 52%;
+    --risk-medium-bg: 40 45% 15%;
     --risk-high: 0 70% 55%;
-    --risk-high-bg: 0 50% 15%;
+    --risk-high-bg: 0 45% 15%;
 
-    --diabetes: 280 55% 60%;
-    --diabetes-bg: 280 40% 15%;
-    --heart: 350 65% 60%;
-    --heart-bg: 350 50% 15%;
+    --diabetes: 270 50% 60%;
+    --diabetes-bg: 270 35% 15%;
+    --heart: 345 65% 58%;
+    --heart-bg: 345 45% 15%;
     --kidney: 200 65% 55%;
-    --kidney-bg: 200 50% 15%;
+    --kidney-bg: 200 45% 15%;
+
+    --voice: 160 65% 50%;
+    --voice-bg: 160 40% 15%;
+    --voice-active: 160 75% 55%;
 
     --destructive: 0 70% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 210 25% 22%;
-    --input: 210 25% 20%;
-    --ring: 174 62% 50%;
+    --border: 220 20% 20%;
+    --input: 220 20% 18%;
+    --ring: 195 80% 55%;
 
-    --gradient-primary: linear-gradient(135deg, hsl(174 62% 50%), hsl(180 55% 45%));
-    --gradient-hero: linear-gradient(135deg, hsl(210 35% 8%), hsl(210 30% 10%), hsl(200 25% 12%));
-    --gradient-card: linear-gradient(145deg, hsl(210 30% 14%), hsl(210 28% 12%));
-    --gradient-accent: linear-gradient(135deg, hsl(12 70% 58%), hsl(20 75% 52%));
-    --gradient-glass: linear-gradient(135deg, hsla(210, 30%, 15%, 0.9), hsla(210, 30%, 15%, 0.7));
+    --gradient-primary: linear-gradient(135deg, hsl(195 80% 55%), hsl(185 75% 60%));
+    --gradient-hero: linear-gradient(160deg, hsl(220 25% 8%), hsl(220 22% 10%), hsl(215 20% 12%));
+    --gradient-card: linear-gradient(145deg, hsl(220 22% 14%), hsl(220 20% 12%));
+    --gradient-accent: linear-gradient(135deg, hsl(25 90% 58%), hsl(35 85% 52%));
+    --gradient-warm: linear-gradient(135deg, hsl(25 40% 15%), hsl(195 30% 15%));
+    --gradient-glass: linear-gradient(135deg, hsla(220, 22%, 14%, 0.95), hsla(220, 22%, 14%, 0.85));
 
-    --shadow-sm: 0 2px 8px -2px hsla(0, 0%, 0%, 0.3);
-    --shadow-md: 0 8px 24px -8px hsla(0, 0%, 0%, 0.4);
-    --shadow-lg: 0 16px 48px -12px hsla(0, 0%, 0%, 0.5);
-    --shadow-glow: 0 8px 32px -8px hsla(174, 62%, 50%, 0.3);
-    --shadow-card: 0 4px 20px -4px hsla(0, 0%, 0%, 0.3);
+    --shadow-sm: 0 2px 10px -3px hsla(0, 0%, 0%, 0.3);
+    --shadow-md: 0 8px 30px -10px hsla(0, 0%, 0%, 0.4);
+    --shadow-lg: 0 20px 50px -15px hsla(0, 0%, 0%, 0.5);
+    --shadow-glow: 0 10px 40px -10px hsla(195, 80%, 55%, 0.35);
+    --shadow-card: 0 4px 25px -6px hsla(0, 0%, 0%, 0.3);
+    --shadow-voice: 0 0 30px -5px hsla(160, 65%, 50%, 0.5);
 
-    --sidebar-background: 210 30% 10%;
-    --sidebar-foreground: 195 20% 90%;
-    --sidebar-primary: 174 62% 50%;
-    --sidebar-primary-foreground: 210 40% 8%;
-    --sidebar-accent: 210 25% 18%;
-    --sidebar-accent-foreground: 195 20% 90%;
-    --sidebar-border: 210 25% 20%;
-    --sidebar-ring: 174 62% 50%;
+    --sidebar-background: 220 22% 10%;
+    --sidebar-foreground: 45 15% 90%;
+    --sidebar-primary: 195 80% 55%;
+    --sidebar-primary-foreground: 220 30% 8%;
+    --sidebar-accent: 220 18% 16%;
+    --sidebar-accent-foreground: 45 15% 90%;
+    --sidebar-border: 220 18% 18%;
+    --sidebar-ring: 195 80% 55%;
   }
 }
 
@@ -180,7 +194,7 @@
   .glass-card {
     background: var(--gradient-glass);
     backdrop-filter: blur(20px);
-    border: 1px solid hsla(0, 0%, 100%, 0.2);
+    border: 1px solid hsla(0, 0%, 100%, 0.15);
     box-shadow: var(--shadow-card);
   }
 
@@ -195,25 +209,63 @@
     background-clip: text;
   }
 
-  .risk-gauge {
-    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  .gradient-accent-text {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
-  .animate-float {
+  .voice-pulse {
+    animation: voice-pulse 2s ease-in-out infinite;
+  }
+
+  .voice-listening {
+    animation: voice-listening 1s ease-in-out infinite;
+  }
+
+  .float-animation {
     animation: float 6s ease-in-out infinite;
   }
 
-  .animate-pulse-soft {
-    animation: pulse-soft 3s ease-in-out infinite;
+  .bounce-gentle {
+    animation: bounce-gentle 2s ease-in-out infinite;
   }
 }
 
 @keyframes float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  50% { transform: translateY(-12px); }
 }
 
-@keyframes pulse-soft {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.7; }
+@keyframes voice-pulse {
+  0%, 100% { 
+    transform: scale(1);
+    box-shadow: 0 0 0 0 hsla(160, 70%, 45%, 0.4);
+  }
+  50% { 
+    transform: scale(1.05);
+    box-shadow: 0 0 25px 8px hsla(160, 70%, 45%, 0.2);
+  }
+}
+
+@keyframes voice-listening {
+  0%, 100% { 
+    transform: scale(1);
+    box-shadow: 0 0 0 0 hsla(160, 70%, 45%, 0.6);
+  }
+  50% { 
+    transform: scale(1.1);
+    box-shadow: 0 0 35px 12px hsla(160, 70%, 45%, 0.3);
+  }
+}
+
+@keyframes bounce-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
 }

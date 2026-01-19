@@ -10,32 +10,32 @@ interface RiskGaugeProps {
 
 export const RiskGauge = ({ value, size = "md", showLabel = true, className }: RiskGaugeProps) => {
   const getRiskLevel = (val: number) => {
-    if (val < 35) return { level: "Low", color: "risk-low" };
-    if (val < 65) return { level: "Medium", color: "risk-medium" };
-    return { level: "High", color: "risk-high" };
+    if (val < 35) return { level: "Low", color: "risk-low", emoji: "😊" };
+    if (val < 65) return { level: "Moderate", color: "risk-medium", emoji: "😐" };
+    return { level: "High", color: "risk-high", emoji: "😟" };
   };
 
   const risk = getRiskLevel(value);
 
   const sizeClasses = {
-    sm: "w-20 h-20",
-    md: "w-28 h-28",
-    lg: "w-36 h-36",
+    sm: "w-24 h-24",
+    md: "w-32 h-32",
+    lg: "w-40 h-40",
   };
 
-  const strokeWidth = size === "sm" ? 6 : size === "md" ? 8 : 10;
-  const radius = size === "sm" ? 32 : size === "md" ? 46 : 58;
+  const strokeWidth = size === "sm" ? 8 : size === "md" ? 10 : 12;
+  const radius = size === "sm" ? 36 : size === "md" ? 50 : 62;
   const circumference = 2 * Math.PI * radius;
   const dashOffset = circumference - (value / 100) * circumference;
 
   return (
     <div className={cn("relative flex flex-col items-center", className)}>
       <div className={cn("relative", sizeClasses[size])}>
-        <svg className="w-full h-full -rotate-90" viewBox="0 0 128 128">
+        <svg className="w-full h-full -rotate-90" viewBox="0 0 140 140">
           {/* Background circle */}
           <circle
-            cx="64"
-            cy="64"
+            cx="70"
+            cy="70"
             r={radius}
             fill="none"
             strokeWidth={strokeWidth}
@@ -43,8 +43,8 @@ export const RiskGauge = ({ value, size = "md", showLabel = true, className }: R
           />
           {/* Progress circle */}
           <motion.circle
-            cx="64"
-            cy="64"
+            cx="70"
+            cy="70"
             r={radius}
             fill="none"
             strokeWidth={strokeWidth}
@@ -62,6 +62,14 @@ export const RiskGauge = ({ value, size = "md", showLabel = true, className }: R
         {/* Center content */}
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <motion.span
+            className="text-3xl mb-1"
+            initial={{ opacity: 0, scale: 0 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.8, type: "spring" }}
+          >
+            {risk.emoji}
+          </motion.span>
+          <motion.span
             className="text-2xl font-bold text-foreground"
             initial={{ opacity: 0, scale: 0.5 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -74,7 +82,7 @@ export const RiskGauge = ({ value, size = "md", showLabel = true, className }: R
       {showLabel && (
         <motion.span
           className={cn(
-            "mt-2 px-3 py-1 rounded-full text-sm font-semibold",
+            "mt-3 px-4 py-1.5 rounded-full text-sm font-bold",
             risk.color === "risk-low" && "bg-risk-low-bg text-risk-low",
             risk.color === "risk-medium" && "bg-risk-medium-bg text-risk-medium",
             risk.color === "risk-high" && "bg-risk-high-bg text-risk-high"
