@@ -66,6 +66,11 @@ export default {
           kidney: "hsl(var(--kidney))",
           "kidney-bg": "hsl(var(--kidney-bg))",
         },
+        voice: {
+          DEFAULT: "hsl(var(--voice))",
+          bg: "hsl(var(--voice-bg))",
+          active: "hsl(var(--voice-active))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -79,6 +84,10 @@ export default {
       },
       fontFamily: {
         sans: ["Plus Jakarta Sans", "system-ui", "sans-serif"],
+      },
+      fontSize: {
+        "2xs": ["0.65rem", { lineHeight: "0.9rem" }],
+        "display": ["4.5rem", { lineHeight: "1.1", letterSpacing: "-0.02em" }],
       },
       borderRadius: {
         lg: "var(--radius)",
