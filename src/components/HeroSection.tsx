@@ -1,13 +1,13 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { VoiceAssistant } from "./VoiceAssistant";
-import { 
-  Shield, 
-  Activity, 
-  Heart, 
-  Sparkles, 
-  Users, 
-  Clock, 
+import {
+  Shield,
+  Activity,
+  Heart,
+  Sparkles,
+  Users,
+  Clock,
   CheckCircle2,
   ArrowRight
 } from "lucide-react";
@@ -21,7 +21,7 @@ export const HeroSection = ({ onGetStarted }: HeroSectionProps) => {
   const features = [
     { icon: Shield, text: "100% Private", desc: "Your data stays with you" },
     { icon: Activity, text: "AI-Powered", desc: "Smart risk analysis" },
-    { icon: Heart, text: "3 Diseases", desc: "Comprehensive check" },
+    { icon: Heart, text: "20+ Conditions", desc: "Multi-disease screening" },
   ];
 
   const stats = [
@@ -30,7 +30,7 @@ export const HeroSection = ({ onGetStarted }: HeroSectionProps) => {
     { icon: CheckCircle2, value: "95%", label: "Accuracy Rate" },
   ];
 
-  const welcomeMessage = "Welcome to Health Risk Predictor! I can help you assess your risk for diabetes, heart disease, and kidney problems. Click the microphone button to speak, or use the form below. Let's get started with your health assessment!";
+  const welcomeMessage = "Welcome to Health Risk Predictor! I can help you assess your risk across 20+ health conditions including cardiovascular, respiratory, neurological, metabolic, and digestive diseases. Click the microphone button to speak, or use the form below. Let's get started with your comprehensive health assessment!";
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
@@ -106,10 +106,11 @@ export const HeroSection = ({ onGetStarted }: HeroSectionProps) => {
             transition={{ delay: 0.3 }}
             className="text-center text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed px-4"
           >
-            Simple health questions, instant AI analysis. Get personalized risk predictions for 
-            <span className="text-disease-diabetes font-semibold"> diabetes</span>, 
-            <span className="text-disease-heart font-semibold"> heart disease</span>, and 
-            <span className="text-disease-kidney font-semibold"> kidney problems</span>.
+            Simple health questions, instant AI analysis. Comprehensive screening for{" "}
+            <span className="text-disease-diabetes font-semibold">diabetes</span>,{" "}
+            <span className="text-disease-heart font-semibold">cardiovascular</span>,{" "}
+            <span className="text-disease-kidney font-semibold">respiratory</span>,{" "}
+            <span className="text-primary font-semibold">neurological</span>, and many more.
           </motion.p>
 
           {/* CTA Button */}
@@ -119,10 +120,10 @@ export const HeroSection = ({ onGetStarted }: HeroSectionProps) => {
             transition={{ delay: 0.4 }}
             className="flex justify-center mb-12"
           >
-            <Button 
-              onClick={onGetStarted} 
-              variant="hero" 
-              size="xl" 
+            <Button
+              onClick={onGetStarted}
+              variant="hero"
+              size="xl"
               className="gap-3 text-lg group"
             >
               <Activity className="w-6 h-6" />

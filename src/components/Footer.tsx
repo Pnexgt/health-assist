@@ -27,18 +27,13 @@ export const Footer = () => {
               🌍 For Everyone
             </span>
           </div>
-
-          {/* Made with love */}
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            Made with <Heart className="w-4 h-4 text-risk-high fill-risk-high" /> for better health
-          </div>
         </div>
-        
+
         {/* Disclaimer */}
         <div className="mt-8 pt-6 border-t border-border text-center">
           <p className="text-xs text-muted-foreground max-w-2xl mx-auto">
-            This tool provides health risk assessments only, not medical diagnoses. 
-            The information is for educational purposes only. Always consult a qualified 
+            This tool provides health risk assessments only, not medical diagnoses.
+            The information is for educational purposes only. Always consult a qualified
             healthcare professional for medical advice and treatment.
           </p>
         </div>
